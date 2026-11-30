@@ -1,41 +1,29 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bukashka 😝</title>
+  <title>App 😝</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap');
-
-    /* ===== БАЗА ===== */
-    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Manrope', 'Segoe UI', Tahoma, sans-serif;
-      background-color: #ffb6c1;
-      color: #333;
-      line-height: 1.5;
-      overflow-x: hidden;
-    }
-
-    /* ===== ЭКРАН АВТОРИЗАЦИИ ===== */
-    #auth-screen {
+      margin: 0;
+      padding: 0;
+      background-color: #ffb6c1; /* Нежно-розовый фон */
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       display: flex;
       justify-content: center;
       align-items: center;
       height: 100vh;
-      padding: 20px;
-      position: relative;
+      overflow: hidden;
     }
     .card {
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.9);
       padding: 30px 40px;
       border-radius: 20px;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
       text-align: center;
       z-index: 10;
       backdrop-filter: blur(5px);
-      width: 100%;
-      max-width: 340px;
+      width: 320px;
     }
     .avatar {
       width: 80px;
@@ -47,18 +35,27 @@
       border: 3px solid #ffb6c1;
       box-shadow: 0 4px 8px rgba(0,0,0,0.1);
     }
-    .card h2 { color: #333; margin-bottom: 15px; font-size: 20px; }
-    .btn-container { display: flex; gap: 10px; justify-content: center; margin-bottom: 15px; }
-    .email-container { display: flex; flex-direction: column; gap: 10px; margin-bottom: 15px; }
-    .card input {
+    h2 { color: #333; margin-bottom: 15px; }
+    .btn-container {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 15px;
+    }
+    .email-container {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+    input {
       padding: 10px;
       font-size: 14px;
       border: 1px solid #ccc;
       border-radius: 8px;
       outline: none;
-      font-family: inherit;
     }
-    .card button {
+    button {
       padding: 12px 20px;
       font-size: 14px;
       font-weight: bold;
@@ -66,329 +63,136 @@
       border-radius: 10px;
       cursor: pointer;
       transition: all 0.2s ease;
-      font-family: inherit;
     }
-    .card button:hover { transform: scale(1.05); }
+    button:hover { transform: scale(1.05); }
     #btn-login { background-color: #24292e; color: white; width: 50%; }
     #btn-google-login { background-color: #4285f4; color: white; width: 50%; }
     #btn-email-login { background-color: #4caf50; color: white; }
     #btn-email-register { background-color: #ff9800; color: white; }
     #btn-logout { background-color: #ff4d4d; color: white; display: none; margin: 0 auto; width: 100%; }
-
-    /* ===== САЙТ С ЦВЕТАМИ (Bukashka) ===== */
-    #site-screen { display: none; background: #FDF8ED; min-height: 100vh; }
-    :root {
-      --bg-color: #FDF8ED; --text-main: #333; --text-muted: #777;
-      --btn-pink: #F2A5B0; --border-color: #333; --footer-bg: #403631; --footer-text: #FDF8ED;
-      --block-pink: #F5B3B9; --block-yellow: #F5D590; --block-purple: #B19EE5; --block-light-yellow: #FBEBAE;
+    
+    .devil {
+      position: absolute;
+      bottom: -60px;
+      pointer-events: none;
+      user-select: none;
+      animation: floatUp 6s linear infinite;
     }
-    #site-screen .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
-
-    /* Шапка сайта */
-    .site-header { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
-    .logo { display: flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 600; cursor: pointer; }
-    .logo svg { width: 30px; height: 30px; fill: none; stroke: #E77C8D; stroke-width: 2; }
-    .site-header nav { display: flex; gap: 30px; }
-    .site-header nav a { text-decoration: none; color: var(--text-muted); font-weight: 500; cursor: pointer; }
-    .site-header nav a:hover { color: var(--text-main); }
-    .header-actions { display: flex; align-items: center; gap: 15px; }
-    .search-bar { display: flex; align-items: center; border: 1px solid var(--border-color); border-radius: 20px; padding: 5px 15px; }
-    .search-bar input { border: none; background: transparent; outline: none; padding: 5px; width: 120px; font-family: inherit; }
-    .site-btn { border: 1px solid var(--border-color); border-radius: 20px; padding: 8px 18px; background: var(--btn-pink); cursor: pointer; font-weight: 600; font-family: inherit; transition: opacity .2s; }
-    .site-btn:hover { opacity: .8; }
-    .logout-btn-header { background: transparent; border: 1px solid var(--border-color); padding: 8px 18px; border-radius: 20px; cursor: pointer; font-family: inherit; font-weight: 600; }
-
-    /* Главная */
-    .hero { background: repeating-linear-gradient(45deg,#E5D4F9,#E5D4F9 20px,#F4EAFE 20px,#F4EAFE 40px); border-radius: 20px; padding: 60px 40px; margin-top: 20px; position: relative; overflow: hidden; }
-    .hero h1 { font-size: 64px; line-height: 1.1; margin-bottom: 20px; max-width: 400px; }
-    .hero p { font-size: 14px; color: var(--text-muted); }
-    .hero-badge { position: absolute; top: 20px; right: 20px; background: var(--btn-pink); padding: 5px 15px; border-radius: 15px; font-size: 12px; }
-    .hero-quote { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); background: var(--bg-color); padding: 20px; border-radius: 10px; text-align: center; font-size: 14px; box-shadow: 0 4px 10px rgba(0,0,0,.05); }
-
-    .filters { margin: 40px 0; }
-    .filters h2 { font-size: 24px; margin-bottom: 20px; font-weight: 500; }
-    .filter-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-    .filter-card { border: 1px solid var(--border-color); border-radius: 8px; padding: 20px; height: 140px; }
-    .filter-card h3 { font-size: 16px; margin-bottom: 15px; font-weight: 500; }
-    .filter-card label { display: flex; align-items: center; gap: 10px; font-size: 12px; margin-bottom: 8px; cursor: pointer; }
-    .color-dots { display: flex; gap: 10px; margin-top: 20px; }
-    .color-dot { width: 24px; height: 24px; border-radius: 50%; background: #D9D9D9; cursor: pointer; }
-    .price-inputs { display: flex; gap: 10px; margin-top: 20px; }
-    .price-inputs input { width: 100%; padding: 5px; border: 1px solid var(--border-color); border-radius: 4px; background: transparent; font-family: inherit; }
-    .filter-pink { background: var(--block-pink); } .filter-yellow { background: var(--block-yellow); }
-    .filter-purple { background: var(--block-purple); } .filter-light-yellow { background: var(--block-light-yellow); }
-
-    .section-header { display: flex; justify-content: space-between; align-items: baseline; margin: 40px 0 20px; }
-    .section-header h2 { font-size: 32px; font-weight: 500; }
-    .section-header a { color: var(--text-muted); text-decoration: none; font-size: 14px; }
-
-    .catalog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .product-card { border: 1px solid var(--btn-pink); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; background: #fff; }
-    .product-image { height: 300px; background: #FDF8ED; display: flex; align-items: center; justify-content: center; position: relative; }
-    .product-image svg.main-icon { width: 50px; height: 50px; stroke: var(--text-main); }
-    .heart-icon { position: absolute; top: 15px; right: 15px; cursor: pointer; stroke: var(--btn-pink); fill: none; width: 24px; height: 24px; }
-    .product-actions { padding: 15px; display: flex; justify-content: flex-end; }
-    .btn-add-cart { background: transparent; border: 1px solid var(--border-color); padding: 8px 16px; border-radius: 20px; font-size: 12px; cursor: pointer; color: var(--text-main); display: inline-block; transition: background .2s; font-family: inherit; }
-    .btn-add-cart:hover { background: var(--btn-pink); }
-
-    .steps-section { margin: 60px 0; }
-    .steps-section h2 { font-size: 28px; margin-bottom: 10px; font-weight: 500; }
-    .steps-section > p { color: var(--text-muted); margin-bottom: 30px; }
-    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
-    .step { display: flex; gap: 15px; }
-    .step-num { width: 36px; height: 36px; border-radius: 50%; background: var(--block-pink); display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0; }
-    .step h3 { font-size: 16px; margin-bottom: 5px; font-weight: 500; }
-    .step p { font-size: 13px; color: var(--text-muted); }
-
-    .reviews-section { margin-bottom: 60px; }
-    .reviews-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 20px; }
-    .review-card { border: 1px solid var(--btn-pink); border-radius: 8px; padding: 20px; background: #fff; }
-    .review-avatar { width: 40px; height: 40px; border-radius: 50%; background: #D9D9D9; margin-bottom: 15px; }
-    .review-card p { font-size: 12px; margin-bottom: 15px; color: var(--text-muted); line-height: 1.6; }
-    .review-author { font-size: 12px; }
-
-    /* Страница товара */
-    .product-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 40px; padding-top: 40px; }
-    .product-gallery h2 { font-size: 24px; margin-bottom: 20px; font-weight: 600; }
-    .main-image { border: 1px solid var(--btn-pink); border-radius: 4px; height: 500px; display: flex; align-items: center; justify-content: center; background: #fff; margin-bottom: 20px; }
-    .main-image svg { width: 60px; height: 60px; stroke: var(--text-main); }
-    .thumbnails { display: flex; gap: 10px; flex-wrap: wrap; }
-    .thumbnail { width: 80px; height: 80px; border: 1px solid var(--btn-pink); border-radius: 4px; display: flex; align-items: center; justify-content: center; background: #fff; cursor: pointer; }
-    .thumbnail svg { width: 30px; height: 30px; stroke: var(--text-main); }
-    .product-info h1 { font-size: 32px; margin-bottom: 10px; font-weight: 600; }
-    .product-price-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
-    .price { font-size: 28px; font-weight: 600; }
-    .wishlist-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border-color); background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; }
-    .product-specs h3 { font-size: 20px; margin-bottom: 20px; font-weight: 500; }
-    .spec-row { display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-color); padding: 10px 0; font-size: 14px; color: var(--text-muted); }
-    .description { margin-top: 30px; font-size: 14px; color: var(--text-muted); line-height: 1.6; }
-    .quantity-control { display: flex; align-items: center; border: 1px solid var(--border-color); border-radius: 20px; width: fit-content; margin-top: 30px; }
-    .quantity-control button { background: transparent; border: none; padding: 10px 20px; font-size: 18px; cursor: pointer; }
-    .quantity-control input { width: 40px; text-align: center; border: none; background: transparent; font-family: inherit; font-size: 16px; }
-
-    .delivery-section { display: flex; justify-content: space-between; align-items: flex-start; margin-top: 40px; padding-top: 40px; border-top: 1px solid #E0E0E0; flex-wrap: wrap; gap: 20px; }
-    .delivery-title { width: 25%; min-width: 200px; }
-    .delivery-title h3 { font-size: 20px; margin-bottom: 10px; font-weight: 500; }
-    .delivery-title p { font-size: 14px; color: var(--text-muted); }
-    .delivery-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; width: 70%; min-width: 300px; }
-    .delivery-card { border: 1px solid var(--border-color); border-radius: 8px; padding: 20px; background: #fff; }
-    .delivery-card span { font-size: 12px; color: var(--text-muted); display: block; margin-bottom: 10px; }
-    .delivery-card h4 { font-size: 16px; margin-bottom: 10px; font-weight: 500; }
-    .delivery-card p { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
-
-    /* Подвал */
-    .site-footer { background: var(--footer-bg); color: var(--footer-text); padding: 30px 0; margin-top: 40px; }
-    .footer-content { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
-    .footer-logo { display: flex; align-items: center; gap: 10px; font-size: 24px; }
-    .footer-logo svg { stroke: var(--footer-text); width: 30px; height: 30px; fill: none; }
-    .footer-info { text-align: center; font-size: 12px; }
-
-    /* ===== АНИМАЦИЯ 😝 ===== */
-    .devil { position: fixed; bottom: -60px; pointer-events: none; user-select: none; z-index: 9999; animation: floatUp 6s linear infinite; }
     @keyframes floatUp {
       0% { transform: translateY(0) rotate(0deg); opacity: 0; }
       10% { opacity: 0.8; }
       90% { opacity: 0.8; }
       100% { transform: translateY(-115vh) rotate(360deg); opacity: 0; }
     }
-
-    /* ===== СТРАНИЦЫ САЙТА ===== */
-    #page-home, #page-product { display: none; }
-    #page-home.active, #page-product.active { display: block; }
-
-    /* ===== АДАПТИВ ===== */
-    @media(max-width: 900px) {
-      .filter-grid, .catalog-grid, .steps-grid, .reviews-grid, .product-layout { grid-template-columns: 1fr 1fr; }
-      .hero h1 { font-size: 44px; }
-    }
-    @media(max-width: 600px) {
-      .site-header nav { display: none; }
-      .filter-grid, .catalog-grid, .steps-grid, .reviews-grid, .product-layout, .delivery-cards { grid-template-columns: 1fr; }
-      .delivery-title { width: 100%; }
-      .delivery-cards { width: 100%; }
-      .hero h1 { font-size: 36px; }
-      .hero { padding: 40px 20px; }
-    }
   </style>
 </head>
 <body>
 
-  <!-- ============================================= -->
-  <!-- ЭКРАН 1: АВТОРИЗАЦИЯ (Firebase)               -->
-  <!-- ============================================= -->
-  <div id="auth-screen">
-    <div class="card">
-      <img class="avatar" src="https://sun9-65.vkuserphoto.ru/s/v1/ig2/NMYM7T0wxJK2jFx3syZ55tB0TRZ_SCHpMUF6wXBA1gdBG5oSAfGdF9AR0UTFMk990O5tP6iNlqrGQGFl49LzKk2m.jpg?as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,512x512&cs=512x0&from=bu&quality=95" alt="Avatar">
-      
-      <h2 id="user-info">Вы не вошли в систему</h2>
-      
-      <div id="auth-forms">
-        <div class="btn-container">
-          <button id="btn-login">GitHub</button>
-          <button id="btn-google-login">Google</button>
-        </div>
-
-        <div class="email-container">
-          <input type="email" id="input-email" placeholder="Email">
-          <input type="password" id="input-password" placeholder="Пароль">
-          <div class="btn-container">
-            <button id="btn-email-login" style="width: 50%;">Войти</button>
-            <button id="btn-email-register" style="width: 50%;">Регистрация</button>
-          </div>
-        </div>
+  <div class="card">
+    <!-- Обновленная аватарка сверху -->
+    <img class="avatar" src="https://sun9-65.vkuserphoto.ru/s/v1/ig2/NMYM7T0wxJK2jFx3syZ55tB0TRZ_SCHpMUF6wXBA1gdBG5oSAfGdF9AR0UTFMk990O5tP6iNlqrGQGFl49LzKk2m.jpg?as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,512x512&cs=512x0&from=bu&quality=95" alt="Avatar">
+    
+    <h2 id="user-info">Вы не вошли в систему</h2>
+    
+    <div id="auth-forms">
+      <div class="btn-container">
+        <button id="btn-login">GitHub</button>
+        <button id="btn-google-login">Google</button>
       </div>
 
-      <button id="btn-logout" style="display:none;">Выйти</button>
+      <div class="email-container">
+        <input type="email" id="input-email" placeholder="Email">
+        <input type="password" id="input-password" placeholder="Пароль">
+        <div class="btn-container">
+          <button id="btn-email-login" style="width: 50%;">Войти</button>
+          <button id="btn-email-register" style="width: 50%;">Регистрация</button>
+        </div>
+      </div>
     </div>
+
+    <button id="btn-logout">Выйти</button>
   </div>
 
-  <!-- ============================================= -->
-  <!-- ЭКРАН 2: САЙТ С ЦВЕТАМИ (Bukashka)            -->
-  <!-- ============================================= -->
-  <div id="site-screen">
-    <!-- Шапка сайта -->
-    <header class="site-header container">
-      <div class="logo" onclick="showPage('home')">
-        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm0 10c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4z"/></svg>
-        Bukashka
-      </div>
-      <nav>
-        <a onclick="showPage('home')">Главная</a>
-        <a onclick="showPage('home')">Каталог</a>
-        <a onclick="alert('Страница доставки в разработке')">Доставка</a>
-        <a onclick="alert('Страница контактов в разработке')">Контакты</a>
-      </nav>
-      <div class="header-actions">
-        <div class="search-bar">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-          <input type="text" placeholder="">
-        </div>
-        <span id="site-username" style="font-size:13px; font-weight:600; color:#555;"></span>
-        <button class="logout-btn-header" onclick="logoutUser()">Выйти</button>
-      </div>
-    </header>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { 
+      getAuth, 
+      signInWithPopup, 
+      GithubAuthProvider, 
+      GoogleAuthProvider, 
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      signOut, 
+      onAuthStateChanged 
+    } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
-    <!-- ГЛАВНАЯ СТРАНИЦА -->
-    <main id="page-home" class="active container">
-      <section class="hero">
-        <div class="hero-badge">собрано с любовью</div>
-        <p style="margin-bottom:20px;text-transform:uppercase;letter-spacing:1px;font-size:10px;">Доставка цветов по городу</p>
-        <h1>Букем,<br>скажем всё<br>за тебя</h1>
-        <div class="hero-quote">Маленький повод —<br>большая радость</div>
-        <p style="position:absolute;bottom:20px;left:40px;">от 60 минут • открытка в подарок</p>
-      </section>
+    const firebaseConfig = {
+      apiKey: "AIzaSyBJvlxtk4Lmo1iZvTzgHw7P96tOUggVGOs",
+      authDomain: "lalka-2aeab.firebaseapp.com",
+      projectId: "lalka-2aeab",
+      storageBucket: "lalka-2aeab.firebasestorage.app",
+      messagingSenderId: "995940230244",
+      appId: "1:995940230244:web:d68a94975f48e044fbab71"
+    };
 
-      <section class="filters">
-        <h2>Подберите подходящий букет</h2>
-        <div class="filter-grid">
-          <div class="filter-card filter-pink">
-            <h3>По поводу</h3>
-            <label><input type="checkbox"> День рождения</label>
-            <label><input type="checkbox"> Свидание</label>
-            <label><input type="checkbox"> Без повода</label>
-          </div>
-          <div class="filter-card filter-yellow">
-            <h3>По цветам</h3>
-            <div class="color-dots">
-              <div class="color-dot" style="background:#fff;"></div>
-              <div class="color-dot" style="background:#E5D4F9;"></div>
-              <div class="color-dot" style="background:#F2A5B0;"></div>
-              <div class="color-dot" style="background:#F5D590;"></div>
-              <div class="color-dot" style="background:#B19EE5;"></div>
-            </div>
-          </div>
-          <div class="filter-card filter-purple">
-            <h3>По цене</h3>
-            <div class="price-inputs">
-              <input type="text" placeholder="От 1 000 ₽">
-              <input type="text" placeholder="До 8 000 ₽">
-            </div>
-          </div>
-          <div class="filter-card filter-light-yellow">
-            <h3>По составу</h3>
-            <label><input type="checkbox"> монобукеты</label>
-            <label><input type="checkbox"> сборные</label>
-            <label><input type="checkbox"> с зеленью</label>
-          </div>
-        </div>
-      </section>
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    
+    const githubProvider = new GithubAuthProvider();
+    const googleProvider = new GoogleAuthProvider();
 
-      <section class="catalog">
-        <div class="section-header">
-          <h2>Каталог</h2>
-          <a onclick="showPage('home')">Смотреть весь каталог →</a>
-        </div>
-        <div class="catalog-grid">
-          <!-- Товар 1 -->
-          <div class="product-card">
-            <div class="product-image">
-              <svg class="main-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
-              <svg class="heart-icon" viewBox="0 0 24 24" onclick="toggleHeart(this)"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-            </div>
-            <div class="product-actions">
-              <button class="btn-add-cart" onclick="showPage('product')">Добавить в корзину</button>
-            </div>
-          </div>
-          <!-- Товар 2 -->
-          <div class="product-card">
-            <div class="product-image">
-              <svg class="main-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
-              <svg class="heart-icon" viewBox="0 0 24 24" onclick="toggleHeart(this)"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-            </div>
-            <div class="product-actions">
-              <button class="btn-add-cart" onclick="showPage('product')">Добавить в корзину</button>
-            </div>
-          </div>
-          <!-- Товар 3 -->
-          <div class="product-card">
-            <div class="product-image">
-              <svg class="main-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
-              <svg class="heart-icon" viewBox="0 0 24 24" onclick="toggleHeart(this)"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-            </div>
-            <div class="product-actions">
-              <button class="btn-add-cart" onclick="showPage('product')">Добавить в корзину</button>
-            </div>
-          </div>
-        </div>
-      </section>
+    const authForms = document.getElementById("auth-forms");
+    const inputEmail = document.getElementById("input-email");
+    const inputPassword = document.getElementById("input-password");
+    
+    const btnLogin = document.getElementById("btn-login");
+    const btnGoogleLogin = document.getElementById("btn-google-login");
+    const btnEmailLogin = document.getElementById("btn-email-login");
+    const btnEmailRegister = document.getElementById("btn-email-register");
+    const btnLogout = document.getElementById("btn-logout");
+    const userInfo = document.getElementById("user-info");
 
-      <section class="steps-section">
-        <h2>От «хочу порадовать» до улыбки</h2>
-        <p>Три простых шага — и вы стали чьим-то хорошим днем</p>
-        <div class="steps-grid">
-          <div class="step"><div class="step-num">1</div><div><h3>Выбираешь букет</h3><p>Найди тот самый по настроению, поводу или просто по любви.</p></div></div>
-          <div class="step"><div class="step-num">2</div><div><h3>Мы собираем с заботой</h3><p>Свежие цветы, красивая упаковка и открытка с твоими словами.</p></div></div>
-          <div class="step"><div class="step-num">3</div><div><h3>Доставляем счастье</h3><p>Бережно привезём в нужное время. И улыбнётся кто-то очень важный.</p></div></div>
-        </div>
-      </section>
+    btnLogin.addEventListener("click", () => signInWithPopup(auth, githubProvider).catch(err => alert(err.message)));
+    btnGoogleLogin.addEventListener("click", () => signInWithPopup(auth, googleProvider).catch(err => alert(err.message)));
 
-      <section class="reviews-section">
-        <div class="section-header">
-          <div style="display:flex;align-items:baseline;gap:15px;flex-wrap:wrap;">
-            <h2>Нас выбирают сердцем</h2>
-            <span style="font-size:20px;font-weight:600;">4,9 / 5</span>
-            <span style="color:var(--btn-pink);font-size:18px;">★★★★★</span>
-          </div>
-          <a onclick="alert('Все отзывы')">Смотреть все отзывы →</a>
-        </div>
-        <div class="reviews-grid">
-          <div class="review-card"><div class="review-avatar"></div><p>Здесь будет текст отзыва клиента. Букет приехал вовремя, цветы были свежими, а упаковка аккуратной.</p><div class="review-author">Имя, Город</div></div>
-          <div class="review-card"><div class="review-avatar"></div><p>Здесь будет текст отзыва клиента. Букет приехал вовремя, цветы были свежими, а упаковка аккуратной.</p><div class="review-author">Имя, Город</div></div>
-          <div class="review-card"><div class="review-avatar"></div><p>Здесь будет текст отзыва клиента. Букет приехал вовремя, цветы были свежими, а упаковка аккуратной.</p><div class="review-author">Имя, Город</div></div>
-          <div class="review-card"><div class="review-avatar"></div><p>Здесь будет текст отзыва клиента. Букет приехал вовремя, цветы были свежими, а упаковка аккуратной.</p><div class="review-author">Имя, Город</div></div>
-        </div>
-      </section>
-    </main>
+    btnEmailLogin.addEventListener("click", () => {
+      signInWithEmailAndPassword(auth, inputEmail.value, inputPassword.value)
+        .catch(err => alert("Ошибка входа: " + err.message));
+    });
 
-    <!-- СТРАНИЦА ТОВАРА -->
-    <main id="page-product" class="container">
-      <div class="product-layout">
-        <div class="product-gallery">
-          <h2>Фото товара</h2>
-          <div class="main-image">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
-          </div>
-          <div class="thumbnails">
-            <div class="thumbnail" onclick="alert('Фото 1')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg></div>
-            <div class="thumbnail" onclick="alert('Фото 2')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg></div>
-            <div class="thumbnail" onclick="alert('Фото 3')"><svg view
+    btnEmailRegister.addEventListener("click", () => {
+      createUserWithEmailAndPassword(auth, inputEmail.value, inputPassword.value)
+        .then(() => alert("Вы успешно зарегистрировались!"))
+        .catch(err => alert("Ошибка регистрации: " + err.message));
+    });
+
+    btnLogout.addEventListener("click", () => signOut(auth));
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        userInfo.textContent = `Привет, ${user.displayName || user.email}! 😝`;
+        authForms.style.display = "none";
+        btnLogout.style.display = "block";
+      } else {
+        userInfo.textContent = "Вы не вошли в систему";
+        authForms.style.display = "block";
+        btnLogout.style.display = "none";
+        inputEmail.value = "";
+        inputPassword.value = "";
+      }
+    });
+
+    function createDevil() {
+      const dev = document.createElement('div');
+      dev.className = 'devil';
+      dev.innerText = '😝';
+      dev.style.left = Math.random() * 100 + 'vw';
+      dev.style.fontSize = Math.random() * 25 + 20 + 'px';
+      dev.style.animationDuration = Math.random() * 4 + 4 + 's';
+      document.body.appendChild(dev);
+      setTimeout(() => dev.remove(), 8000);
+    }
+    setInterval(createDevil, 500);
+  </script>
+</body>
+</html>
