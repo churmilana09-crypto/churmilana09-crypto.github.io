@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <title>Devil App 😈</title>
+  <title>App 😝</title>
   <style>
     body {
       margin: 0;
@@ -24,6 +24,16 @@
       z-index: 10;
       backdrop-filter: blur(5px);
       width: 320px;
+    }
+    .avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 15px;
+      display: block;
+      border: 3px solid #ffb6c1;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
     }
     h2 { color: #333; margin-bottom: 15px; }
     .btn-container {
@@ -79,16 +89,17 @@
 <body>
 
   <div class="card">
+    <!-- Аватарка сверху -->
+    <img class="avatar" src="https://pin.it/3OznM0Tnx" alt="Avatar">
+    
     <h2 id="user-info">Вы не вошли в систему</h2>
     
     <div id="auth-forms">
-      <!-- Кнопки OAuth -->
       <div class="btn-container">
         <button id="btn-login">GitHub</button>
         <button id="btn-google-login">Google</button>
       </div>
 
-      <!-- Почта и Пароль -->
       <div class="email-container">
         <input type="email" id="input-email" placeholder="Email">
         <input type="password" id="input-password" placeholder="Пароль">
@@ -141,17 +152,14 @@
     const btnLogout = document.getElementById("btn-logout");
     const userInfo = document.getElementById("user-info");
 
-    // Вход через провайдеров
     btnLogin.addEventListener("click", () => signInWithPopup(auth, githubProvider).catch(err => alert(err.message)));
     btnGoogleLogin.addEventListener("click", () => signInWithPopup(auth, googleProvider).catch(err => alert(err.message)));
 
-    // Вход по почте
     btnEmailLogin.addEventListener("click", () => {
       signInWithEmailAndPassword(auth, inputEmail.value, inputPassword.value)
         .catch(err => alert("Ошибка входа: " + err.message));
     });
 
-    // Регистрация по почте
     btnEmailRegister.addEventListener("click", () => {
       createUserWithEmailAndPassword(auth, inputEmail.value, inputPassword.value)
         .then(() => alert("Вы успешно зарегистрировались!"))
@@ -162,7 +170,7 @@
 
     onAuthStateChanged(auth, (user) => {
       if (user) {
-        userInfo.textContent = `Привет, ${user.displayName || user.email}! 😈`;
+        userInfo.textContent = `Привет, ${user.displayName || user.email}! 😝`;
         authForms.style.display = "none";
         btnLogout.style.display = "block";
       } else {
@@ -174,11 +182,10 @@
       }
     });
 
-    // Анимация
     function createDevil() {
       const dev = document.createElement('div');
       dev.className = 'devil';
-      dev.innerText = '😈';
+      dev.innerText = '😝';
       dev.style.left = Math.random() * 100 + 'vw';
       dev.style.fontSize = Math.random() * 25 + 20 + 'px';
       dev.style.animationDuration = Math.random() * 4 + 4 + 's';
