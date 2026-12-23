@@ -466,7 +466,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-  <script type="module">
+   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
     import {
       getAuth,
@@ -478,6 +478,8 @@
       signOut,
       onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    // Импорт базы данных
+    import { getDatabase, ref, set, get } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBJvlxtk4Lmo1iZvTzgHw7P96tOUggVGOs",
@@ -490,6 +492,7 @@
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
+    const db = getDatabase(app); // Инициализируем БД
 
     const githubProvider = new GithubAuthProvider();
     const googleProvider = new GoogleAuthProvider();
@@ -521,12 +524,24 @@
 
     btnLogout.addEventListener("click", () => signOut(auth));
 
+    let currentUser = null;
+
     onAuthStateChanged(auth, (user) => {
       if (user) {
+        currentUser = user;
         userInfo.textContent = `Привет, ${user.displayName || user.email}! 😝`;
         authForms.style.display = "none";
         btnLogout.style.display = "block";
+
+        // 1. Автоматическая запись профиля при входе
+        set(ref(db, 'users/' + user.uid), {
+          username: user.displayName || user.email.split('@')[0],
+          email: user.email,
+          lastLogin: new Date().toISOString()
+        });
+
       } else {
+        currentUser = null;
         userInfo.textContent = "Вы не вошли в систему";
         authForms.style.display = "block";
         btnLogout.style.display = "none";
@@ -535,7 +550,38 @@
       }
     });
 
-    // Твои летающие смайлики
+    // 2. Функция добавления товара в корзину с увеличением количества
+    async function addToCart(productId) {
+      if (!currentUser) {
+        alert("Пожалуйста, сначала войдите в систему!");
+        return;
+      }
+
+      const cartItemRef = ref(db, `carts/${currentUser.uid}/${productId}`);
+      
+      try {
+        const snapshot = await get(cartItemRef);
+        const currentQty = snapshot.exists() ? snapshot.val().quantity : 0;
+        
+        await set(cartItemRef, {
+          productId: productId,
+          quantity: currentQty + 1,
+          updatedAt: new Date().toISOString()
+        });
+        alert(`Товар добавлен! Всего в корзине: ${currentQty + 1}`);
+      } catch (err) {
+        alert("Ошибка работы с корзиной: " + err.message);
+      }
+    }
+
+    // Привязываем функцию клика ко всем кнопкам в каталоге
+    document.querySelectorAll('.btn-outline-pink').forEach((btn, index) => {
+      btn.addEventListener('click', () => {
+        addToCart(`bouquet_${index + 1}`);
+      });
+    });
+
+    // Летающие смайлики
     function createDevil() {
       const dev = document.createElement('div');
       dev.className = 'devil';
