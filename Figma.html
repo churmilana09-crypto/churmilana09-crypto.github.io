@@ -526,29 +526,34 @@
 
     let currentUser = null;
 
-    onAuthStateChanged(auth, (user) => {
-      if (user) {
-        currentUser = user;
-        userInfo.textContent = `Привет, ${user.displayName || user.email}! 😝`;
-        authForms.style.display = "none";
-        btnLogout.style.display = "block";
+onAuthStateChanged(auth, (user) => {
+  if (user) {
+    userInfo.textContent = `Привет, ${user.displayName || user.email}! 😝`;
+    authForms.style.display = "none";
+    btnLogout.style.display = "block";
 
-        // 1. Автоматическая запись профиля при входе
-        set(ref(db, 'users/' + user.uid), {
-          username: user.displayName || user.email.split('@')[0],
-          email: user.email,
-          lastLogin: new Date().toISOString()
-        });
-
-      } else {
-        currentUser = null;
-        userInfo.textContent = "Вы не вошли в систему";
-        authForms.style.display = "block";
-        btnLogout.style.display = "none";
-        inputEmail.value = "";
-        inputPassword.value = "";
-      }
+    // ЗАПИСЬ ДАННЫХ ПРИ УСПЕШНОЙ АВТОРИЗАЦИИ
+    set(ref(db, 'users/' + user.uid), {
+      username: user.displayName || user.email.split('@')[0],
+      email: user.email,
+      lastLogin: new Date().toISOString()
+    })
+    .then(() => {
+      console.log("Данные пользователя успешно сохранены в Realtime Database!");
+    })
+    .catch((error) => {
+      console.error("Ошибка при сохранении профиля в БД:", error.message);
     });
+
+  } else {
+    userInfo.textContent = "Вы не вошли в систему";
+    authForms.style.display = "block";
+    btnLogout.style.display = "none";
+    inputEmail.value = "";
+    inputPassword.value = "";
+  }
+});
+
 
     // 2. Функция добавления товара в корзину с увеличением количества
     async function addToCart(productId) {
